@@ -15,6 +15,9 @@ function App() {
 
   const setClansAfinity = clanGameStore(state => state.setClansAfinity)
 
+  const activeClans = clanGameStore(state => state.activeClans)
+  const setActiveClans = clanGameStore(state => state.setActiveClans)
+
   // const sumWithInitial = array1.reduce(
   //   (accumulator, currentValue) => accumulator + currentValue,
   //   initialValue,
@@ -25,14 +28,14 @@ function App() {
 
     function affinityClan() {
 
-      if (kingdomClans.length === 0) return 0
+      if (activeClans.length === 0) return 0
 
-      const total = kingdomClans.reduce((acc, curr) => {
+      const total = activeClans.reduce((acc, curr) => {
 
         return acc + curr.affinity
 
       }, 0)
-      return Math.round(total / kingdomClans.length)
+      return Math.round(total / activeClans.length)
 
     }
 
@@ -40,7 +43,7 @@ function App() {
 
     setClansAfinity(clansAfinity)
 
-  }, [kingdomClans])
+  }, [activeClans])
 
   const clansData = [
 
@@ -55,11 +58,22 @@ function App() {
   useEffect(() => {
 
     setKingdomClans(clansData)
+    setActiveClans(clansData)
 
   }, [])
 
   console.log(kingdomClans)
   console.log(kingdomGold)
+
+  const handleClick1 = () => {
+    console.log("clicking")
+  }
+  const handleClick2 = () => {
+    console.log("clicking")
+  }
+  const handleClick3 = () => {
+    console.log("clicking")
+  }
 
   function getStyles() {
     const styles = {
@@ -72,14 +86,14 @@ function App() {
         height: '100vh',
         paddingTop: '20px',
         background: 'blue',
-        width: 'auto'
+        width: 'auto',
+        backgroundColor: 'white',
+        borderStyle: 'solid'
 
       },
 
       topRow: {
-        justifyContent: 'center',
         gap: '20px',
-        width: '100%',
         display: 'flex',
         padding: 20
 
@@ -87,36 +101,56 @@ function App() {
 
       square: {
 
+        padding: 20,
+        minWidth: '250px',
+        justifyContent: 'center',
+        flexDirection: 'column' as const,
+        display: 'flex',
+        alignItems: 'center',
         borderStyle: 'solid',
-        padding: 20
+        width: '500px'
 
+      },
+      buttonRow: {
+        display: "flex",
+        gap: '20px'
+
+      },
+      button: {
+        borderStyle: 'solid',
+        borderColor: 'black'
+
+      }
     }
-
-
+    return styles
   }
-  return styles
-}
 
-const styles = getStyles()
+  const styles = getStyles()
 
-return (
-  <>
-    <div style={styles.page}>
-      <div style={styles.topRow}>
-        <div style={styles.square}>
-          <h3>Kingdom Status</h3>
-          <p>Gold: {kingdomGold}</p>
-          <p>Affinity Average:{clansAfinity} </p>
-        </div>
-        <div style={styles.square}>
-          <h3>Kingdom Status</h3>
-          <p>Gold: {kingdomGold}</p>
-          <p>Affinity Average:{clansAfinity} </p>
+  return (
+    <>
+      <div style={styles.page}>
+        <div style={styles.topRow}>
+          <div style={styles.square}>
+            <h3>Kingdom Status</h3>
+            <p>Gold: {kingdomGold}</p>
+            <p>Affinity Average:{clansAfinity}% </p>
+          </div>
+          <div style={styles.square}>
+            <h3>Acount Master</h3>
+            <div style={styles.buttonRow}>
+              <button style={styles.button} onClick={handleClick1}>Collect Tax</button>
+              <button style={styles.button} onClick={handleClick2}>Collect Tax</button>
+              <button style={styles.button} onClick={handleClick3}>Collect Tax</button>
+            </div>
+            <p>Feast Cost: {kingdomGold}</p>
+            <p>Active Clans: {activeClans.length} </p>
+            <p>Current Gold: {kingdomGold}</p>
+          </div>
         </div>
       </div>
-    </div>
-  </>
-)
+    </>
+  )
 }
 
 export default App

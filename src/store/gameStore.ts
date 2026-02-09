@@ -16,6 +16,12 @@ interface GameStore {
     clansAfinity : number | null
     setClansAfinity: (clansAfinity: number) => void
 
+    activeClans: clanInterfaz[]
+    setActiveClans: (clanInterfaz: clanInterfaz[]) => void
+
+    feastCost: number
+    setFeastCost: (feastCost: number) => void
+
 }
 
 export const clanGameStore = create<GameStore>((set) => ({
@@ -34,7 +40,15 @@ export const clanGameStore = create<GameStore>((set) => ({
 
     clansAfinity: null,
 
-    setClansAfinity: (clansAfinity) => set({ clansAfinity })
+    setClansAfinity: (clansAfinity) => set({ clansAfinity }),
+
+    activeClans: [],
+    setActiveClans: (activeClans) => set({ activeClans }),
+
+    feastCost: 40,
+    setFeastCost: (feastCost) => set({ feastCost })
+
+
 }))
 
 
